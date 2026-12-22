@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Header from "./components/Header";
 import SearchBar from "./components/SearchBar";
 import StudentList from "./components/StudentList";
 import studentsData from "./data/students";
@@ -15,14 +16,19 @@ function App() {
   );
 
   return (
-    <main>
-      <h1>Bootcamp Directory</h1>
-      <SearchBar value={searchTerm} onChange={setSearchTerm} />
-      <p>
-        {filteredStudents.length} of {students.length} students shown
-      </p>
-      <StudentList students={filteredStudents} />
-    </main>
+    <>
+      <Header
+        title="Bootcamp Directory"
+        subtitle="Meet the students of the CSEC ASTU Community Bootcamp"
+      />
+      <main>
+        <SearchBar value={searchTerm} onChange={setSearchTerm} />
+        <p className="result-count" aria-live="polite">
+          {filteredStudents.length} of {students.length} students shown
+        </p>
+        <StudentList students={filteredStudents} />
+      </main>
+    </>
   );
 }
 

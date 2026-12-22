@@ -1,0 +1,190 @@
+/* ========== 1. RESET ========== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ========== 2. VARIABLES ========== */
+:root {
+  --color-primary: #4338ca;
+  --color-primary-dark: #312e81;
+  --color-primary-light: #e0e7ff;
+  --color-accent: #6d28d9;
+  --color-bg: #f1f5f9;
+  --color-surface: #ffffff;
+  --color-text: #1e293b;
+  --color-muted: #475569;
+  --color-border: #cbd5e1;
+
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+
+  --radius: 0.75rem;
+  --shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+  --shadow-hover: 0 10px 20px rgba(15, 23, 42, 0.15);
+  --transition: all 0.25s ease;
+}
+
+/* ========== 3. BASE ========== */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-md);
+}
+
+/* ========== 4. HEADER ========== */
+.site-header {
+  padding: var(--space-lg) var(--space-md);
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+}
+
+.site-header h1 {
+  margin: 0 0 var(--space-sm);
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+}
+
+.site-header p {
+  margin: 0;
+  opacity: 0.92;
+}
+
+/* ========== 5. SEARCH BAR ========== */
+.search-bar {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.search-bar label {
+  font-weight: 600;
+}
+
+.search-bar input {
+  width: 100%;
+  height: 3rem;
+  padding: 0 var(--space-md);
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+
+.search-bar input:hover {
+  border-color: var(--color-primary);
+}
+
+.search-bar input:focus {
+  outline: 3px solid var(--color-primary-light);
+  border-color: var(--color-primary);
+}
+
+.result-count {
+  margin: var(--space-md) 0;
+  color: var(--color-muted);
+}
+
+/* ========== 6. STUDENT LIST (Grid) ========== */
+.student-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.empty-message {
+  padding: var(--space-lg);
+  text-align: center;
+  color: var(--color-muted);
+}
+
+/* ========== 7. STUDENT CARD (Flexbox) ========== */
+.student-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  height: 100%;
+  padding: 1.5rem var(--space-md);
+  text-align: center;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.student-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: var(--space-sm);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--color-primary);
+  border-radius: 50%;
+}
+
+.student-card h3 {
+  margin: 0;
+}
+
+.student-card p {
+  margin: 0;
+}
+
+.course {
+  padding: 0.15rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  background: var(--color-primary-light);
+  border-radius: 999px;
+}
+
+.email {
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+
+.student-id {
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+}
+
+/* ========== 8. BREAKPOINT (mobile-first) ========== */
+@media (min-width: 768px) {
+  main {
+    padding: var(--space-lg);
+  }
+
+  .site-header {
+    padding: 3rem var(--space-md);
+  }
+
+  .search-bar {
+    max-width: 32rem;
+  }
+}

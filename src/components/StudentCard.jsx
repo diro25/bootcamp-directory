@@ -10,9 +10,9 @@ function StudentCard({ name, email, course, studentId }) {
     <article className="student-card">
       <div className="avatar" aria-hidden="true">{initials}</div>
       <h3>{name}</h3>
-      <p>{email}</p>
-      <p>{course}</p>
-      <p>ID: {studentId}</p>
+      <p className="course">{course}</p>
+      <p className="email">{email}</p>
+      <p className="student-id">ID: {studentId}</p>
     </article>
   );
 }
