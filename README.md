@@ -6,16 +6,15 @@ A responsive React app that shows bootcamp students as cards and lets you search
 
 **Desktop (1280px)**
 
-![Bootcamp Directory desktop view](screenshots/desktop.png)
+![Bootcamp Directory desktop view](screenshots/bootcamp-directory.vercel.app_.png)
 
 **Mobile (375px)**
 
-![Bootcamp Directory mobile view](screenshots/mobile.png)
+![Bootcamp Directory mobile view](screenshots/bootcamp-directory.vercel.app_(Samsung Galaxy A55).png)
 
 ## Live Demo
 
-[add your Vercel link here](https://your-project.vercel.app)
-
+[https://bootcamp-directory.vercel.app/](https://bootcamp-directory.vercel.app/)
 ## Features
 
 - Student cards with an avatar, name, email, course, and student ID
